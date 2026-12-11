@@ -1,11 +1,10 @@
-import { Github, Linkedin, Mail, MessageCircle } from "lucide-react";
+import { Github, Linkedin, MessageCircle } from "lucide-react";
 import { cn } from "@/lib/utils";
 import { links } from "@/data/profile";
 
 const socials = [
   { label: "GitHub", href: links.github, icon: Github },
   { label: "LinkedIn", href: links.linkedin, icon: Linkedin },
-  { label: "Email", href: links.email, icon: Mail },
   { label: "WhatsApp", href: links.whatsapp, icon: MessageCircle },
 ];
 

@@ -77,6 +77,15 @@ body {
         #0f1117;
 }
 
+/* Foto del hero: en escritorio crece con el alto y el ancho de la pantalla
+   (lo que sea menor), con un tope para pantallas enormes. */
+@media (min-width: 1024px) {
+    .hero-photo {
+        width: min(calc(100svh - 5.5rem), 46vw, 52rem);
+        max-width: none;
+    }
+}
+
 /* Texto gigante y tenue detrás de los títulos */
 .ghost-text {
     color: transparent;
