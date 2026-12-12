@@ -66,17 +66,17 @@ function ProjectsSection() {
         </Reveal>
 
         {availableFilters.length > 1 && (
-          <div className="mb-10 flex flex-wrap gap-2" role="tablist" aria-label="Filter projects">
+          <div className="mb-10 flex flex-wrap gap-2" role="group" aria-label="Filter projects">
             {availableFilters.map((f) => (
               <button
                 key={f.value}
-                role="tab"
-                aria-selected={filter === f.value}
+                type="button"
+                aria-pressed={filter === f.value}
                 onClick={() => setFilter(f.value)}
                 className={cn(
                   "cursor-pointer rounded-full border px-5 py-2 text-sm transition-all duration-300",
                   filter === f.value
-                    ? "border-[var(--blue-accent)] bg-[var(--blue-accent)] text-white"
+                    ? "border-[var(--blue-hover)] bg-[var(--blue-hover)] text-white"
                     : "border-[var(--neutral-gray)] text-[var(--light-gray)] hover:border-[var(--blue-accent)]/60 hover:text-white"
                 )}
               >

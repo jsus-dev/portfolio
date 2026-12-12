@@ -17,6 +17,7 @@
     --blue-accent: #3B82F6;
     --blue-hover: #2563EB;
     --blue-light: #60A5FA;
+    --blue-pressed: #1D4ED8;
     --light-gray: #B5B8C5;
     --neutral-gray: #2A2E3D;
     --radius: 0.625rem;
@@ -221,5 +222,12 @@ body {
     }
   body {
     @apply bg-background text-foreground;
+    }
+  /* Anillo de foco visible al navegar con Tab (la regla de arriba lo dejaba
+     gris y semitransparente, casi invisible sobre el fondo oscuro) */
+  :focus-visible {
+    outline: 2px solid var(--blue-light);
+    outline-offset: 3px;
+    border-radius: 4px;
     }
 }

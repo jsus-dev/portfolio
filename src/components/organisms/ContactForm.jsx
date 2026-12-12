@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
+import HCaptcha from "@hcaptcha/react-hcaptcha";
 import { CheckCircle2, Loader2, Mail, MapPin, MessageCircle, Send, TriangleAlert } from "lucide-react";
 import { links, profile } from "@/data/profile";
 import Button from "../atoms/Button";
@@ -10,6 +11,8 @@ import SocialLinks from "../molecules/SocialLinks";
 
 // Clave gratuita de https://web3forms.com (se pone en el archivo .env, ver README)
 const WEB3FORMS_KEY = import.meta.env.VITE_WEB3FORMS_KEY;
+// Sitekey pública y compartida que Web3Forms indica para el plan gratuito (no es un secreto)
+const HCAPTCHA_SITEKEY = "50b2fe65-b00b-4b9e-ad62-3ba471098be2";
 
 const contactInfo = [
   { icon: Mail, label: "Email", value: profile.email, href: links.email },
@@ -18,7 +21,9 @@ const contactInfo = [
 ];
 
 function ContactForm() {
-  const [status, setStatus] = useState("idle"); // idle | sending | success | error
+  const [status, setStatus] = useState("idle"); // idle | sending | success | error | captcha
+  const [captchaToken, setCaptchaToken] = useState("");
+  const captchaRef = useRef(null);
 
   async function handleSubmit(event) {
     event.preventDefault();
@@ -33,6 +38,12 @@ function ContactForm() {
       return;
     }
 
+    // Sin captcha resuelto no se envía (Web3Forms también lo rechazaría)
+    if (!captchaToken) {
+      setStatus("captcha");
+      return;
+    }
+
     setStatus("sending");
     try {
       const res = await fetch("https://api.web3forms.com/submit", {
@@ -41,6 +52,7 @@ function ContactForm() {
         body: JSON.stringify({
           ...data,
           access_key: WEB3FORMS_KEY,
+          "h-captcha-response": captchaToken,
           subject: `New message from ${data.name} (jsus.dev)`,
           from_name: "jsus.dev portfolio",
         }),
@@ -51,6 +63,10 @@ function ContactForm() {
       form.reset();
     } catch {
       setStatus("error");
+    } finally {
+      // Cada token sirve una sola vez: se reinicia el captcha tras cada intento
+      captchaRef.current?.resetCaptcha();
+      setCaptchaToken("");
     }
   }
 
@@ -129,6 +145,22 @@ function ContactForm() {
                 required
               />
 
+              {WEB3FORMS_KEY && (
+                <div className="flex justify-center">
+                  <HCaptcha
+                    ref={captchaRef}
+                    sitekey={HCAPTCHA_SITEKEY}
+                    reCaptchaCompat={false}
+                    theme="dark"
+                    onVerify={(token) => {
+                      setCaptchaToken(token);
+                      setStatus((s) => (s === "captcha" ? "idle" : s));
+                    }}
+                    onExpire={() => setCaptchaToken("")}
+                  />
+                </div>
+              )}
+
               <Button
                 type="submit"
                 variant="primary"
@@ -141,10 +173,19 @@ function ContactForm() {
                 {status === "sending" ? "Sending..." : "Send message"}
               </Button>
 
+              <p className="-mt-2 text-center text-xs text-[var(--light-gray)]/70">
+                Your data will only be used to reply to your message.
+              </p>
+
               <div aria-live="polite">
                 {status === "success" && (
                   <p className="flex items-center gap-2 text-emerald-400">
                     <CheckCircle2 size={18} aria-hidden="true" /> Thanks! Your message was sent.
+                  </p>
+                )}
+                {status === "captcha" && (
+                  <p className="flex items-center gap-2 text-amber-400">
+                    <TriangleAlert size={18} aria-hidden="true" /> Please complete the captcha before sending.
                   </p>
                 )}
                 {status === "error" && (

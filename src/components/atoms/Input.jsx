@@ -2,7 +2,7 @@ import { cn } from "@/lib/utils";
 
 const base = `
   w-full rounded-xl border border-[var(--neutral-gray)] bg-[#1A1D27]
-  px-4 py-3 text-base text-slate-100 placeholder:text-slate-500
+  px-4 py-3 text-base text-slate-100 placeholder:text-[#808899]
   outline-none transition duration-300
   hover:border-slate-600
   focus:border-[var(--blue-accent)] focus:ring-1 focus:ring-[var(--blue-accent)]

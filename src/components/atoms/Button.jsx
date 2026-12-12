@@ -4,9 +4,10 @@ const base =
   "inline-flex items-center justify-center gap-2 rounded-lg border font-medium transition-all duration-300 cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[var(--blue-accent)] disabled:opacity-60 disabled:cursor-not-allowed";
 
 const variants = {
-  // Acción principal: relleno azul
+  // Acción principal: relleno azul (tono más oscuro para que el texto blanco
+  // cumpla el contraste mínimo 4.5:1 de WCAG; con --blue-accent solo llega a 3.7:1)
   primary:
-    "border-[var(--blue-accent)] bg-[var(--blue-accent)] text-white hover:bg-[var(--blue-hover)] hover:border-[var(--blue-hover)] shadow-lg shadow-blue-500/20",
+    "border-[var(--blue-hover)] bg-[var(--blue-hover)] text-white hover:bg-[var(--blue-pressed)] hover:border-[var(--blue-pressed)] shadow-lg shadow-blue-500/20",
   // Acción secundaria: solo borde
   outline:
     "border-white/15 text-white hover:border-[var(--blue-accent)] hover:text-[var(--blue-light)] bg-white/[0.02]",
